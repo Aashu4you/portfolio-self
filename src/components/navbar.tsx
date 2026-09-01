@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Download, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
@@ -38,7 +39,16 @@ export function Navbar() {
       transition={{ delay: 0.05, duration: 0.4 }}
     >
       <Link href="#hero" className="navbar-brand">
-        <span className="navbar-brand-mark">AS</span>
+        <span className="navbar-brand-mark">
+          <Image
+            src={portfolioData.heroImage}
+            alt={portfolioData.name}
+            width={36}
+            height={36}
+            className="navbar-brand-photo"
+            priority
+          />
+        </span>
         <span className="hidden sm:inline">
           Aashutosh<span className="text-accent">.</span>
         </span>

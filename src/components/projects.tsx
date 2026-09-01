@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, BookOpen, Brain, ExternalLink, Hand, Leaf } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, Brain, ExternalLink, Hand, Leaf, Stethoscope } from "lucide-react";
 import { projectFilters, projects, type ProjectCategory } from "@/data/portfolio";
 import { Reveal } from "@/components/reveal";
 import { GitHubIcon } from "@/components/icons";
@@ -13,6 +13,7 @@ const icons = {
   hands: Hand,
   leaf: Leaf,
   book: BookOpen,
+  stethoscope: Stethoscope,
 };
 
 export function Projects() {

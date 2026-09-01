@@ -28,7 +28,7 @@ export const portfolioData = {
 };
 
 export const stats = [
-  { value: 4, suffix: "", label: "Featured Projects", icon: "code" },
+  { value: 5, suffix: "", label: "Featured Projects", icon: "code" },
   { value: 12, suffix: "+", label: "Technologies Used", icon: "layers" },
   { value: 2, suffix: "+", label: "Years Building", icon: "calendar" },
   { value: 24, suffix: "h", label: "Typical Reply Time", icon: "smile" },
@@ -49,30 +49,39 @@ export const skillTabs: { id: SkillTab; label: string }[] = [
   { id: "tools", label: "Tools & Others" },
 ];
 
-export const skills: Record<SkillTab, { name: string; pct: number; color: string }[]> = {
+export const skillCategoryCopy: Record<SkillTab, string> = {
+  frontend: "Building responsive interfaces, component systems, and polished user experiences.",
+  backend: "Designing APIs, data models, and server-side logic that stays maintainable.",
+  tools: "Version control, deployment, design handoff, and day-to-day dev workflow.",
+};
+
+export const skills: Record<SkillTab, { name: string; color: string }[]> = {
   frontend: [
-    { name: "HTML5", pct: 95, color: "#e34f26" },
-    { name: "CSS3", pct: 90, color: "#264de4" },
-    { name: "JavaScript", pct: 88, color: "#c9a227" },
-    { name: "React.js", pct: 82, color: "#2dd4bf" },
-    { name: "Tailwind", pct: 85, color: "#38bdf8" },
-    { name: "TypeScript", pct: 75, color: "#3178c6" },
+    { name: "HTML5", color: "#e34f26" },
+    { name: "CSS3", color: "#264de4" },
+    { name: "JavaScript", color: "#c9a227" },
+    { name: "React", color: "#2dd4bf" },
+    { name: "Next.js", color: "#111827" },
+    { name: "Tailwind CSS", color: "#38bdf8" },
+    { name: "TypeScript", color: "#3178c6" },
   ],
   backend: [
-    { name: "Node.js", pct: 85, color: "#3c873a" },
-    { name: "Python", pct: 80, color: "#3776ab" },
-    { name: "MongoDB", pct: 78, color: "#47a248" },
-    { name: "PostgreSQL", pct: 75, color: "#336791" },
-    { name: "Express.js", pct: 70, color: "#ff6b35" },
-    { name: "Redis", pct: 65, color: "#dc382d" },
+    { name: "Node.js", color: "#3c873a" },
+    { name: "Python", color: "#3776ab" },
+    { name: "Express.js", color: "#ff6b35" },
+    { name: "FastAPI", color: "#009688" },
+    { name: "MongoDB", color: "#47a248" },
+    { name: "PostgreSQL", color: "#336791" },
+    { name: "Redis", color: "#dc382d" },
   ],
   tools: [
-    { name: "Git / GitHub", pct: 92, color: "#f05032" },
-    { name: "Docker", pct: 80, color: "#2496ed" },
-    { name: "Firebase", pct: 75, color: "#ff9a00" },
-    { name: "Figma", pct: 78, color: "#f24e1e" },
-    { name: "Postman", pct: 72, color: "#ff6c37" },
-    { name: "AWS / Cloud", pct: 68, color: "#0d9488" },
+    { name: "Git / GitHub", color: "#f05032" },
+    { name: "Docker", color: "#2496ed" },
+    { name: "Firebase", color: "#ff9a00" },
+    { name: "Figma", color: "#f24e1e" },
+    { name: "Postman", color: "#ff6c37" },
+    { name: "Vercel", color: "#111827" },
+    { name: "AWS", color: "#0d9488" },
   ],
 };
 
@@ -96,25 +105,53 @@ export type Project = {
   demo?: string;
   image: string;
   accent: string;
-  icon: "brain" | "hands" | "leaf" | "book";
+  icon: "brain" | "hands" | "leaf" | "book" | "stethoscope";
 };
 
 export const projects: Project[] = [
   {
-    title: "Mental Health Monitoring Website",
+    title: "Farmify-AI",
     year: "2024",
+    type: "Full Stack / AI",
+    category: "fullstack" as const,
+    description:
+      "A smart agriculture platform that combines crop scheduling, inventory management, weather insights, and AI-powered predictions to help farmers make data-driven decisions.",
+    stack: ["React", "Node.js", "MongoDB", "Python", "ML", "Tailwind"],
+    github: "https://github.com/Aashu4you/Farmify-AI",
+    demo: "https://farmify-ai.vercel.app/",
+    image: "/projects/farmify.png",
+    accent: "#16a34a",
+    icon: "leaf",
+  },
+  {
+    title: "Prescripto",
+    year: "2025",
     type: "Full Stack",
     category: "fullstack" as const,
     description:
-      "A wellness platform for mood tracking, journaling, and surfacing helpful insights through a clean product experience.",
-    stack: ["React", "Node.js", "MongoDB", "Chart.js"],
+      "A healthcare appointment platform with patient, doctor, and admin portals — slot booking, symptom intake, AI pre-visit summaries, email, and Google Calendar integration.",
+    stack: ["Next.js", "PostgreSQL", "JWT", "LLM", "Tailwind"],
+    github: "https://github.com/Aashu4you/Healthcare-Appointment-System",
+    demo: "https://healthcare-appointment-system-gilt.vercel.app/",
+    image: "/projects/Prescripto.png",
+    accent: "#2563eb",
+    icon: "stethoscope",
+  },
+  {
+    title: "MediPred",
+    year: "2024",
+    type: "ML / AI",
+    category: "ml" as const,
+    description:
+      "An AI-powered disease prediction platform that assesses risk for diabetes, heart disease, Parkinson's, and more — with personalized recommendations and test history tracking.",
+    stack: ["Next.js", "TypeScript", "MongoDB", "JWT", "ML"],
     github: "https://github.com/Aashu4you/MediPred01",
-    image: "/projects/mental-health.svg",
+    image: "/projects/medipred.png",
     accent: "#0d9488",
     icon: "brain",
   },
   {
-    title: "Speech to Sign Language Converter",
+    title: "SignBridge",
     year: "2024",
     type: "ML / AI",
     category: "ml" as const,
@@ -122,22 +159,9 @@ export const projects: Project[] = [
       "An AI-assisted app that explores converting spoken language into sign-language-oriented output using NLP and computer vision concepts.",
     stack: ["Python", "TensorFlow", "Flask", "OpenCV"],
     github: "https://github.com/Aashu4you/SignBridge",
-    image: "/projects/sign-bridge.svg",
-    accent: "#2563eb",
+    image: "/projects/SignBridge.png",
+    accent: "#7c3aed",
     icon: "hands",
-  },
-  {
-    title: "Crop Scheduling Platform",
-    year: "2023",
-    type: "Full Stack",
-    category: "fullstack" as const,
-    description:
-      "A farm planning tool that combines weather signals and recommendation logic to help schedule crop cycles.",
-    stack: ["React", "FastAPI", "PostgreSQL", "ML"],
-    github: "https://github.com/Aashu4you/Farmify-",
-    image: "/projects/farmify.svg",
-    accent: "#16a34a",
-    icon: "leaf",
   },
   {
     title: "Book Mart Website",
