@@ -1,11 +1,14 @@
 import { Mail, MapPin } from "lucide-react";
 import { About } from "@/components/about";
+import { Certifications } from "@/components/certifications";
 import { ContactForm } from "@/components/contact-form";
+import { Experience } from "@/components/experience";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
 import { Navbar } from "@/components/navbar";
 import { Preloader } from "@/components/preloader";
 import { Projects } from "@/components/projects";
+import { Research } from "@/components/research";
 import { Services } from "@/components/services";
 import { Skills } from "@/components/skills";
 import { Reveal } from "@/components/reveal";
@@ -18,8 +21,11 @@ export default function HomePage() {
       <Navbar />
       <Hero />
       <About />
+      <Experience />
       <Skills />
       <Projects />
+      <Research />
+      <Certifications />
       <Services />
 
       <section id="contact" className="section">

@@ -28,7 +28,7 @@ export const portfolioData = {
 };
 
 export const stats = [
-  { value: 5, suffix: "", label: "Featured Projects", icon: "code" },
+  { value: 8, suffix: "", label: "Featured Projects", icon: "code" },
   { value: 12, suffix: "+", label: "Technologies Used", icon: "layers" },
   { value: 2, suffix: "+", label: "Years Building", icon: "calendar" },
   { value: 24, suffix: "h", label: "Typical Reply Time", icon: "smile" },
@@ -85,11 +85,207 @@ export const skills: Record<SkillTab, { name: string; color: string }[]> = {
   ],
 };
 
-export type ProjectCategory = "all" | "fullstack" | "ml" | "frontend";
+export type ExperienceItem = {
+  role: string;
+  organization: string;
+  period: string;
+  kind: "Independent Product" | "Academic / Project" | "Internship" | "Full-Time";
+  summary: string;
+  highlights: string[];
+  stack?: string[];
+  link?: { label: string; href: string };
+};
+
+export const experience: ExperienceItem[] = [
+  {
+    role: "AIML Intern",
+    organization: "MPOnline",
+    period: "May 2026 – Aug 2026",
+    kind: "Internship",
+    summary:
+      "Completed an AI/ML internship at MPOnline and built a Smart Retail Platform.",
+    highlights: [
+      "Built the Smart Retail Platform project during the internship.",
+    ],
+    link: {
+      label: "View MP-Online-AIML on GitHub",
+      href: "https://github.com/Aashu4you/MP-Online-AIML",
+    },
+  },
+  {
+    role: "Independent Product Development — DBM Inventory",
+    organization: "Private Stationery Shop Workflow",
+    period: "Independent Project",
+    kind: "Independent Product",
+    summary:
+      "Built a private inventory and billing management system modeled around a real stationery shop workflow, developed with Cursor assistance.",
+    highlights: [
+      "Implemented inventory, product, category, supplier, purchase, customer, and sales/billing workflows with stock movement tracking.",
+      "Added purchase and sale reversals, historical cost tracking, dashboards/reports, and idempotency protection for duplicate billing requests.",
+      "Designed around offline-first requirements, with full offline synchronization planned for future work.",
+    ],
+    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Docker"],
+  },
+  {
+    role: "Full-Stack & AI Project Engineering",
+    organization: "VIT Bhopal University (B.Tech CSE, 2023–2027)",
+    period: "2023–Present",
+    kind: "Academic / Project",
+    summary:
+      "Built full-stack web applications, REST APIs, and AI-powered tools across personal and academic projects.",
+    highlights: [
+      "Built ContextPapa, a PDF document Q&A assistant using Retrieval-Augmented Generation (RAG), semantic search, pgvector, Sentence Transformers, and Groq API.",
+      "Contributed across both frontend and backend on Farmify-AI, integrating crop recommendations, weather insights, leaf-image disease detection, and a P2P marketplace.",
+      "Contributed frontend and integration work on SignBridge, connecting speech-to-text workflows with Blender-based sign language animations.",
+    ],
+    stack: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "MongoDB", "Docker"],
+  },
+];
+
+export type CertificationItem = {
+  name: string;
+  issuer: string;
+  status: "Completed Learning Material" | "Verified Certification";
+  date?: string;
+  credentialId?: string;
+  credentialUrl?: string;
+  image?: string;
+  note?: string;
+};
+
+export const certifications: CertificationItem[] = [
+  {
+    name: "MPOnline AIML",
+    issuer: "MPOnline",
+    status: "Verified Certification",
+    date: "Sep 2026",
+  },
+  {
+    name: "MPOnline SE",
+    issuer: "MPOnline",
+    status: "Verified Certification",
+    date: "Sep 2026",
+  },
+  {
+    name: "Google IT Support",
+    issuer: "Google (Coursera)",
+    status: "Verified Certification",
+    date: "Jan 2026",
+  },
+  {
+    name: "Operating Systems and You",
+    issuer: "Coursera",
+    status: "Verified Certification",
+    date: "Dec 2025",
+  },
+  {
+    name: "The Bits and Bytes of Computer Networking",
+    issuer: "Coursera",
+    status: "Verified Certification",
+    date: "Oct 2025",
+  },
+  {
+    name: "AWS Builder",
+    issuer: "Amazon Web Services (AWS)",
+    status: "Verified Certification",
+    date: "Sep 2025",
+  },
+  {
+    name: "AWS Technical Essentials",
+    issuer: "Amazon Web Services (AWS)",
+    status: "Verified Certification",
+    date: "Sep 2025",
+  },
+  {
+    name: "EF SET Certificate",
+    issuer: "EF SET",
+    status: "Verified Certification",
+    date: "Sep 2025",
+  },
+  {
+    name: "Introduction to Machine Learning",
+    issuer: "NPTEL",
+    status: "Verified Certification",
+    date: "May 2025",
+  },
+  {
+    name: "Problem Solving (Intermediate)",
+    issuer: "HackerRank",
+    status: "Verified Certification",
+    date: "May 2024",
+  },
+  {
+    name: "Python (Basic)",
+    issuer: "HackerRank",
+    status: "Verified Certification",
+    date: "Apr 2024",
+  },
+  {
+    name: "Problem Solving (Basic)",
+    issuer: "HackerRank",
+    status: "Verified Certification",
+    date: "Apr 2024",
+  },
+  {
+    name: "AWS Cloud Practitioner Essentials",
+    issuer: "Amazon Web Services (AWS)",
+    status: "Completed Learning Material",
+    note: "Completed learning material — not an official AWS Certified Cloud Practitioner exam credential.",
+  },
+];
+
+export type PublicationItem = {
+  title: string;
+  authors: string[];
+  affiliation: string;
+  venue: string;
+  status: string;
+  abstract: string;
+  highlights: string[];
+  keywords: string[];
+  doi?: string;
+  url?: string;
+};
+
+export const publications: PublicationItem[] = [
+  {
+    title:
+      "AI-Powered Proctored Examination Application: A Low-Bandwidth Multi-Modal Decision-Support Architecture",
+    authors: [
+      "Sameer Gupta",
+      "Dr. G. R. Hemalakshmi",
+      "Shreyansh Dipak Kumar Pande",
+      "Daksh Dugar",
+      "Md Eaman Adeep",
+      "Aashutosh Sharma",
+    ],
+    affiliation: "School of Computing Science and Engineering, VIT Bhopal University",
+    venue: "DASA'26",
+    status: "Published · Major Revisions",
+    abstract:
+      "Presents a human-in-the-loop remote examination platform combining a JavaFX ExamLock lockdown client, five-second JPEG environmental snapshots, Spring Cloud microservices, asymmetric RS256/gRPC security, and a FastAPI multi-modal AI analytics pipeline—designed to support authorized human reviewers instead of issuing automatic disqualification decisions.",
+    highlights: [
+      "Three-tier architecture: JavaFX ExamLock client + Spring Cloud Gateway / Eureka microservices (PostgreSQL 17) + FastAPI AI analytics (MTCNN, FaceNet, 68-point PnP head pose, YOLOv8, audio classifier).",
+      "Polymorphic QuestionCodec engine (5 question types) with reproducible seeded shuffling, configurable grading, and server-side attempt expiry.",
+      "RS256 JWT signing with JWKS public-key verification and gRPC/Protocol Buffers for internal account verification (3.2 ms mean vs. 9.7 ms REST/JSON across 1,000 sequential calls).",
+      "Prototype validation: 322 passing service/gateway checks (~78% JaCoCo backend line coverage), 212 ms p95 API latency (200 virtual users, 5 min), and 0.4 s mean single-frame CPU inference.",
+    ],
+    keywords: [
+      "Online Proctoring",
+      "Decision Support System",
+      "Microservice Architecture",
+      "Computer Vision",
+      "Multi-Modal Analytics",
+    ],
+  },
+];
+
+export type ProjectCategory = "all" | "fullstack" | "backend" | "ml" | "frontend";
 
 export const projectFilters: { id: ProjectCategory; label: string }[] = [
   { id: "all", label: "All" },
   { id: "fullstack", label: "Full Stack" },
+  { id: "backend", label: "Backend" },
   { id: "ml", label: "ML / AI" },
   { id: "frontend", label: "Frontend" },
 ];
@@ -100,12 +296,15 @@ export type Project = {
   type: string;
   category: Exclude<ProjectCategory, "all">;
   description: string;
+  highlights?: string[];
+  note?: string;
   stack: string[];
-  github: string;
+  github?: string;
   demo?: string;
+  visibility?: "private";
   image: string;
   accent: string;
-  icon: "brain" | "hands" | "leaf" | "book" | "stethoscope";
+  icon: "brain" | "hands" | "leaf" | "book" | "stethoscope" | "database" | "fileSearch" | "shoppingBag";
 };
 
 export const projects: Project[] = [
@@ -115,8 +314,14 @@ export const projects: Project[] = [
     type: "Full Stack / AI",
     category: "fullstack" as const,
     description:
-      "A smart agriculture platform that combines crop scheduling, inventory management, weather insights, and AI-powered predictions to help farmers make data-driven decisions.",
-    stack: ["React", "Node.js", "MongoDB", "Python", "ML", "Tailwind"],
+      "An AI-powered smart agriculture platform with crop recommendations and analytics, weather insights, leaf-image plant disease detection, an AI farming assistant, and a peer-to-peer marketplace.",
+    highlights: [
+      "Crop recommendations, analytics, and weather insights",
+      "Plant disease detection using leaf images via Hugging Face integration",
+      "AI farming assistant and peer-to-peer agricultural marketplace",
+    ],
+    note: "Involved in both frontend and backend development.",
+    stack: ["Next.js", "FastAPI", "MongoDB", "Groq API", "Hugging Face"],
     github: "https://github.com/Aashu4you/Farmify-AI",
     demo: "https://farmify-ai.vercel.app/",
     image: "/projects/farmify.png",
@@ -129,8 +334,13 @@ export const projects: Project[] = [
     type: "Full Stack",
     category: "fullstack" as const,
     description:
-      "A healthcare appointment platform with patient, doctor, and admin portals — slot booking, symptom intake, AI pre-visit summaries, email, and Google Calendar integration.",
-    stack: ["Next.js", "PostgreSQL", "JWT", "LLM", "Tailwind"],
+      "A healthcare appointment system focused on appointment management with authentication, AI assistance, email notifications, and Google Calendar integration.",
+    highlights: [
+      "Appointment scheduling and management backed by MySQL",
+      "JWT-based authentication with Nodemailer email notifications",
+      "Groq API integration and Google Calendar synchronization",
+    ],
+    stack: ["Next.js", "Node.js", "MySQL", "JWT", "Groq API", "Nodemailer", "Google Calendar"],
     github: "https://github.com/Aashu4you/Healthcare-Appointment-System",
     demo: "https://healthcare-appointment-system-gilt.vercel.app/",
     image: "/projects/Prescripto.png",
@@ -138,13 +348,75 @@ export const projects: Project[] = [
     icon: "stethoscope",
   },
   {
+    title: "DBM Inventory",
+    year: "Private",
+    type: "Backend / Full Stack",
+    category: "backend" as const,
+    description:
+      "A private inventory and billing management system built around a real stationery shop workflow — covering products, categories, suppliers, purchases, customers, sales, stock movements, and reporting.",
+    highlights: [
+      "Purchase and sale reversals with historical cost tracking",
+      "Idempotency protection to prevent duplicate billing requests",
+      "Dashboard and reports for inventory visibility",
+      "Designed around offline-first requirements (future sync planned)",
+    ],
+    note: "Built with Cursor assistance. Offline synchronization is planned rather than claimed as completed.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "Docker"],
+    visibility: "private",
+    image: "/projects/dbm-inventory.svg",
+    accent: "#0d9488",
+    icon: "database",
+  },
+  {
+    title: "ContextPapa",
+    year: "AI / RAG",
+    type: "Full Stack / AI",
+    category: "fullstack" as const,
+    description:
+      "An AI-powered document question-answering and knowledge assistant combining PDF ingestion, vector search, embeddings, backend APIs, and LLM integration.",
+    highlights: [
+      "PDF uploads with document processing and chunking",
+      "Embedding generation via Sentence Transformers and storage in pgvector",
+      "Semantic search and Retrieval-Augmented Generation (RAG) via Groq API",
+    ],
+    stack: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "pgvector", "SQLAlchemy", "Docker", "Sentence Transformers", "Groq API"],
+    github: "https://github.com/Aashu4you/ContextPapa",
+    image: "/projects/context-papa.svg",
+    accent: "#2563eb",
+    icon: "fileSearch",
+  },
+  {
+    title: "Smart Retail Platform",
+    year: "2026",
+    type: "Internship / AI",
+    category: "ml" as const,
+    description:
+      "A smart retail platform built during my AIML internship at MPOnline (May 2026 – Aug 2026).",
+    highlights: [
+      "Built during the MPOnline AIML Internship (May 2026 – Aug 2026)",
+      "Focused on applying AI/ML workflows to a smart retail platform",
+      "Source code available in the MP-Online-AIML GitHub repository",
+    ],
+    note: "Developed as part of the MPOnline AIML Internship.",
+    stack: ["AI / ML"],
+    github: "https://github.com/Aashu4you/MP-Online-AIML",
+    image: "/projects/smart-retail.svg",
+    accent: "#0284c7",
+    icon: "shoppingBag",
+  },
+  {
     title: "MediPred",
     year: "2024",
     type: "ML / AI",
     category: "ml" as const,
     description:
-      "An AI-powered disease prediction platform that assesses risk for diabetes, heart disease, Parkinson's, and more — with personalized recommendations and test history tracking.",
-    stack: ["Next.js", "TypeScript", "MongoDB", "JWT", "ML"],
+      "A healthcare prediction application with machine learning models, authentication, and MongoDB-backed record tracking.",
+    highlights: [
+      "Machine learning-backed healthcare prediction workflows",
+      "JWT authentication and MongoDB-backed record storage",
+      "Responsive web UI built with Next.js, TypeScript, and Tailwind CSS",
+    ],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB", "JWT", "ML"],
     github: "https://github.com/Aashu4you/MediPred01",
     image: "/projects/medipred.png",
     accent: "#0d9488",
@@ -156,8 +428,14 @@ export const projects: Project[] = [
     type: "ML / AI",
     category: "ml" as const,
     description:
-      "An AI-assisted app that explores converting spoken language into sign-language-oriented output using NLP and computer vision concepts.",
-    stack: ["Python", "TensorFlow", "Flask", "OpenCV"],
+      "A speech-to-sign language application combining a speech-to-text workflow with sign language animation integration for gesture-based visual communication.",
+    highlights: [
+      "Speech-to-text input workflow for visual sign communication",
+      "Sign language animation integration powered by Blender",
+      "React frontend integrated with Python and FastAPI backend services",
+    ],
+    note: "Contributed frontend development and integration work.",
+    stack: ["React", "FastAPI", "Blender", "Python"],
     github: "https://github.com/Aashu4you/SignBridge",
     image: "/projects/SignBridge.png",
     accent: "#7c3aed",
@@ -170,6 +448,11 @@ export const projects: Project[] = [
     category: "frontend" as const,
     description:
       "An online bookstore UI with discovery flows, cart management, and structured product browsing.",
+    highlights: [
+      "Structured product browsing and book discovery flows",
+      "Interactive shopping cart management powered by Redux",
+      "Component-based bookstore interface built with React",
+    ],
     stack: ["React", "Redux", "Node.js"],
     github: "https://github.com/Aashu4you",
     image: "/projects/book-mart.svg",
@@ -201,8 +484,11 @@ export const services = [
 
 export const navLinks = [
   { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
+  { href: "#research", label: "Research" },
+  { href: "#certifications", label: "Certifications" },
   { href: "#services", label: "Services" },
   { href: "#contact", label: "Contact" },
 ];

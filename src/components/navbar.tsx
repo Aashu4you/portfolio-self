@@ -33,7 +33,7 @@ export function Navbar() {
       }
     };
     const onResize = () => {
-      if (window.innerWidth >= 900) setOpen(false);
+      if (window.innerWidth >= 1160) setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("pointerdown", onPointerDown);

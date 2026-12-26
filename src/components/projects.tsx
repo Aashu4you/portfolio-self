@@ -3,7 +3,20 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, ArrowRight, BookOpen, Brain, ExternalLink, Hand, Leaf, Stethoscope } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  Brain,
+  Database,
+  ExternalLink,
+  FileSearch,
+  Hand,
+  Leaf,
+  Lock,
+  ShoppingBag,
+  Stethoscope,
+} from "lucide-react";
 import { projectFilters, projects, type ProjectCategory } from "@/data/portfolio";
 import { Reveal } from "@/components/reveal";
 import { GitHubIcon } from "@/components/icons";
@@ -14,6 +27,9 @@ const icons = {
   leaf: Leaf,
   book: BookOpen,
   stethoscope: Stethoscope,
+  database: Database,
+  fileSearch: FileSearch,
+  shoppingBag: ShoppingBag,
 };
 
 export function Projects() {
@@ -68,7 +84,7 @@ export function Projects() {
 
         <div className="projects-carousel" aria-live="polite">
           <AnimatePresence mode="wait">
-            {active && previewHref ? (
+            {active ? (
               <motion.article
                 key={active.title}
                 className="project-showcase"
@@ -77,29 +93,48 @@ export function Projects() {
                 exit={{ opacity: 0, x: -24 }}
                 transition={{ duration: 0.35 }}
               >
-                <a
-                  href={previewHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-visual"
-                  style={{ ["--project-accent" as string]: active.accent }}
-                  aria-label={`${active.title} — open ${active.demo ? "live demo" : "GitHub repository"}`}
-                >
-                  <Image
-                    src={active.image}
-                    alt={`${active.title} preview`}
-                    fill
-                    className="project-image"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                    unoptimized={active.image.endsWith(".gif")}
-                  />
-                  <div className="project-visual-icon" aria-hidden>
-                    <Icon className="h-10 w-10" />
+                {previewHref ? (
+                  <a
+                    href={previewHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-visual"
+                    style={{ ["--project-accent" as string]: active.accent }}
+                    aria-label={`${active.title} — open ${active.demo ? "live demo" : "GitHub repository"}`}
+                  >
+                    <Image
+                      src={active.image}
+                      alt={`${active.title} preview`}
+                      fill
+                      className="project-image"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      unoptimized={active.image.endsWith(".gif")}
+                    />
+                    <div className="project-visual-icon" aria-hidden>
+                      <Icon className="h-10 w-10" />
+                    </div>
+                    <span className="project-visual-hint">
+                      {active.demo ? "Open live demo" : "View on GitHub"}
+                    </span>
+                  </a>
+                ) : (
+                  <div
+                    className="project-visual project-visual-static"
+                    style={{ ["--project-accent" as string]: active.accent }}
+                  >
+                    <Image
+                      src={active.image}
+                      alt={`${active.title} preview`}
+                      fill
+                      className="project-image"
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      unoptimized={active.image.endsWith(".gif")}
+                    />
+                    <div className="project-visual-icon" aria-hidden>
+                      <Icon className="h-10 w-10" />
+                    </div>
                   </div>
-                  <span className="project-visual-hint">
-                    {active.demo ? "Open live demo" : "View on GitHub"}
-                  </span>
-                </a>
+                )}
                 <div className="project-body">
                   <div className="project-meta">
                     <span>{active.type}</span>
@@ -107,16 +142,33 @@ export function Projects() {
                   </div>
                   <h3>{active.title}</h3>
                   <p>{active.description}</p>
+                  {active.highlights?.length ? (
+                    <ul className="project-highlights">
+                      {active.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {active.note ? <p className="project-note">{active.note}</p> : null}
                   <div className="project-stack">
                     {active.stack.map((item) => (
                       <span key={item}>{item}</span>
                     ))}
                   </div>
                   <div className="project-links">
-                    <a href={active.github} target="_blank" rel="noopener noreferrer">
-                      <GitHubIcon className="h-4 w-4" />
-                      View on GitHub
-                    </a>
+                    {active.github ? (
+                      <a href={active.github} target="_blank" rel="noopener noreferrer">
+                        <GitHubIcon className="h-4 w-4" />
+                        View on GitHub
+                      </a>
+                    ) : active.visibility === "private" ? (
+                      <span className="project-badge">
+                        <Lock className="h-4 w-4" />
+                        Private repository
+                      </span>
+                    ) : (
+                      <span className="project-badge">Repository link not added yet</span>
+                    )}
                     {active.demo ? (
                       <a href={active.demo} target="_blank" rel="noopener noreferrer">
                         <ExternalLink className="h-4 w-4" />
