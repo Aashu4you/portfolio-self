@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { Coffee, Download, GraduationCap, Heart, MapPin } from "lucide-react";
 import { motion, useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
@@ -88,10 +87,10 @@ export function About() {
                 );
               })}
             </div>
-            <Link href={portfolioData.resumeHref} className="button-primary inline-flex" download>
+            <a href={portfolioData.resumeHref} className="button-primary inline-flex" download>
               <Download className="h-4 w-4" />
               Download Resume
-            </Link>
+            </a>
           </Reveal>
         </div>
 

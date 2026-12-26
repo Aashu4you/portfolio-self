@@ -9,40 +9,54 @@ type Status = "idle" | "success" | "error";
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
+  const [feedback, setFeedback] = useState("");
   const [submitting, setSubmitting] = useState(false);
-
-  const message =
-    status === "success"
-      ? "Your message has been sent successfully!"
-      : status === "error"
-        ? "Failed to send message. Please email me directly."
-        : "";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setSubmitting(true);
     setStatus("idle");
+    setFeedback("");
 
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const name = String(formData.get("name") ?? "").trim();
+    const email = String(formData.get("email") ?? "").trim();
+    const subject = String(formData.get("subject") ?? "").trim();
+    const body = String(formData.get("message") ?? "").trim();
+
+    if (!name || !email || !subject || !body) {
+      setStatus("error");
+      setFeedback("Please fill out all fields before sending.");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setStatus("error");
+      setFeedback("Please enter a valid email address.");
+      return;
+    }
+
+    setSubmitting(true);
 
     try {
       await emailjs.send(
         emailJsConfig.serviceId,
         emailJsConfig.templateId,
         {
-          from_name: formData.get("name"),
-          from_email: formData.get("email"),
-          subject: formData.get("subject"),
-          message: formData.get("message"),
+          from_name: name,
+          from_email: email,
+          subject,
+          message: body,
         },
         { publicKey: emailJsConfig.publicKey },
       );
 
       form.reset();
       setStatus("success");
+      setFeedback("Your message has been sent successfully!");
     } catch {
       setStatus("error");
+      setFeedback("Failed to send message. Please email me directly.");
     } finally {
       setSubmitting(false);
     }
@@ -88,11 +102,11 @@ export function ContactForm() {
         {submitting ? "Sending…" : "Send Message"}
       </button>
       <div className="sr-only" aria-live="polite">
-        {message}
+        {feedback}
       </div>
-      {message ? (
+      {feedback ? (
         <div className={status === "success" ? "form-success show" : "form-error show"} role="status">
-          {message}
+          {feedback}
         </div>
       ) : null}
     </form>

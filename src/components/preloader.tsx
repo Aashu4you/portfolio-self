@@ -29,7 +29,7 @@ export function Preloader() {
                 transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
               />
             </div>
-            <p className="font-mono text-sm tracking-widest text-white/40">{"// Loading portfolio..."}</p>
+            <p className="preloader-text">{"// Loading portfolio..."}</p>
           </div>
         </motion.div>
       ) : null}

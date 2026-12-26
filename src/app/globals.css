@@ -114,6 +114,7 @@ textarea {
 .section {
   position: relative;
   padding: 6.5rem 0;
+  scroll-margin-top: 2rem;
 }
 
 .section-header {
@@ -127,6 +128,11 @@ textarea {
   letter-spacing: 0.28em;
   text-transform: uppercase;
   color: color-mix(in srgb, var(--accent) 85%, white);
+}
+
+[data-theme="light"] .section-tag,
+[data-theme="light"] .hero-kicker {
+  color: var(--accent);
 }
 
 .section-title {
@@ -177,7 +183,16 @@ textarea {
   border-radius: 999px;
   padding: 0.95rem 1.4rem;
   font-weight: 700;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.button-primary:disabled,
+.button-outline:disabled,
+.button-ghost:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .button-primary {
@@ -212,6 +227,20 @@ textarea {
   border: 1px solid var(--border-color);
   background: color-mix(in srgb, var(--bg-elevated) 70%, transparent);
   color: var(--text-primary);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle .theme-icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .theme-icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle .theme-icon-moon {
+  display: block;
 }
 
 .navbar {
@@ -378,6 +407,13 @@ textarea {
   height: 100%;
   background: var(--gradient-hero);
   border-radius: 999px;
+}
+
+.preloader-text {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
 }
 
 .hero-section {
@@ -915,6 +951,29 @@ textarea {
   padding: 0.75rem 1rem;
   border-radius: 999px;
   border: 1px solid var(--border-color);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.project-links a:hover,
+.hero-socials a:hover,
+.footer-socials a:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border-color));
+}
+
+.hero-socials a,
+.footer-socials a {
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.site-footer ul a,
+.footer-bottom a {
+  transition: color 0.2s ease;
+}
+
+.site-footer ul a:hover,
+.footer-bottom a:hover {
+  color: var(--text-primary);
 }
 
 .carousel-btn {
@@ -987,6 +1046,11 @@ textarea {
 .contact-form {
   padding: 1.8rem;
   border-radius: 1.75rem;
+}
+
+.contact-form {
+  display: grid;
+  gap: 1.1rem;
 }
 
 .contact-items {

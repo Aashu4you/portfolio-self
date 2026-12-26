@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Mail } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
 import { GitHubIcon, LinkedInIcon } from "@/components/icons";
 
@@ -22,7 +22,7 @@ export function Footer() {
               <LinkedInIcon className="h-5 w-5" />
             </a>
             <a href={`mailto:${portfolioData.email}`} aria-label="Email">
-              @
+              <Mail className="h-5 w-5" />
             </a>
           </div>
         </div>
@@ -32,6 +32,9 @@ export function Footer() {
           <ul>
             <li>
               <a href="#about">About</a>
+            </li>
+            <li>
+              <a href="#skills">Skills</a>
             </li>
             <li>
               <a href="#projects">Projects</a>
@@ -49,7 +52,9 @@ export function Footer() {
           <h4>Resources</h4>
           <ul>
             <li>
-              <Link href={portfolioData.resumeHref}>Resume</Link>
+              <a href={portfolioData.resumeHref} target="_blank" rel="noopener noreferrer">
+                Resume
+              </a>
             </li>
             <li>
               <a href={portfolioData.socialLinks.github} target="_blank" rel="noopener noreferrer">

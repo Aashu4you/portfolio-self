@@ -1,13 +1,27 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { skillCategoryCopy, skillTabs, skills, type SkillTab } from "@/data/portfolio";
 import { Reveal } from "@/components/reveal";
 
 export function Skills() {
   const [activeTab, setActiveTab] = useState<SkillTab>("frontend");
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const activeSkills = skills[activeTab];
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
+    let nextIndex = -1;
+    if (event.key === "ArrowRight") nextIndex = (currentIndex + 1) % skillTabs.length;
+    else if (event.key === "ArrowLeft") nextIndex = (currentIndex - 1 + skillTabs.length) % skillTabs.length;
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = skillTabs.length - 1;
+    else return;
+
+    event.preventDefault();
+    setActiveTab(skillTabs[nextIndex].id);
+    tabRefs.current[nextIndex]?.focus();
+  };
 
   return (
     <section id="skills" className="section skills-section">
@@ -24,9 +38,12 @@ export function Skills() {
 
         <Reveal delay={0.08}>
           <div className="skill-tabs" role="tablist" aria-label="Skill categories">
-            {skillTabs.map((tab) => (
+            {skillTabs.map((tab, index) => (
               <button
                 key={tab.id}
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
                 type="button"
                 role="tab"
                 id={`skill-tab-${tab.id}`}
@@ -35,6 +52,7 @@ export function Skills() {
                 tabIndex={activeTab === tab.id ? 0 : -1}
                 className={activeTab === tab.id ? "skill-tab active" : "skill-tab"}
                 onClick={() => setActiveTab(tab.id)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
               >
                 {tab.label}
               </button>

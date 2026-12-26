@@ -61,7 +61,7 @@ export const skills: Record<SkillTab, { name: string; color: string }[]> = {
     { name: "CSS3", color: "#264de4" },
     { name: "JavaScript", color: "#c9a227" },
     { name: "React", color: "#2dd4bf" },
-    { name: "Next.js", color: "#111827" },
+    { name: "Next.js", color: "#94a3b8" },
     { name: "Tailwind CSS", color: "#38bdf8" },
     { name: "TypeScript", color: "#3178c6" },
   ],
@@ -80,7 +80,7 @@ export const skills: Record<SkillTab, { name: string; color: string }[]> = {
     { name: "Firebase", color: "#ff9a00" },
     { name: "Figma", color: "#f24e1e" },
     { name: "Postman", color: "#ff6c37" },
-    { name: "Vercel", color: "#111827" },
+    { name: "Vercel", color: "#94a3b8" },
     { name: "AWS", color: "#0d9488" },
   ],
 };

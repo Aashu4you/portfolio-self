@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Download, Menu, Moon, Sun, X } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { navLinks, portfolioData } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
@@ -12,8 +12,8 @@ import { cn } from "@/lib/utils";
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
   const { resolvedTheme, setTheme } = useTheme();
-  const isLight = resolvedTheme === "light";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -27,12 +27,27 @@ export function Navbar() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
+    const onPointerDown = (event: PointerEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 900) setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("resize", onResize);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("resize", onResize);
+    };
   }, [open]);
 
   return (
     <motion.header
+      ref={headerRef}
       className={cn("navbar", scrolled && "navbar-scrolled")}
       initial={{ y: -12, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
@@ -66,16 +81,21 @@ export function Navbar() {
         <button
           type="button"
           aria-label="Toggle theme"
-          className="icon-btn"
-          suppressHydrationWarning
-          onClick={() => setTheme(isLight ? "dark" : "light")}
+          className="icon-btn theme-toggle"
+          onClick={() => setTheme(resolvedTheme === "light" ? "dark" : "light")}
         >
-          {isLight ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+          <Moon className="h-4 w-4 theme-icon-moon" />
+          <Sun className="h-4 w-4 theme-icon-sun" />
         </button>
-        <Link href={portfolioData.resumeHref} className="button-outline hidden sm:inline-flex">
+        <a
+          href={portfolioData.resumeHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="button-outline hidden sm:inline-flex"
+        >
           <Download className="h-4 w-4" />
           CV
-        </Link>
+        </a>
         <button
           type="button"
           className="icon-btn navbar-menu-btn"
