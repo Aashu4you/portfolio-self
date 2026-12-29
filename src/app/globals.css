@@ -321,10 +321,10 @@ textarea {
 }
 
 .nav-link {
-  padding: 0.48rem 0.62rem;
+  padding: 0.44rem 0.56rem;
   border-radius: 999px;
   color: var(--text-secondary);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 500;
   white-space: nowrap;
   transition: color 0.2s ease, background 0.2s ease;
@@ -333,6 +333,11 @@ textarea {
 .nav-link:hover {
   color: var(--text-primary);
   background: color-mix(in srgb, var(--bg-elevated) 70%, transparent);
+}
+
+.nav-link.active {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
 .navbar-actions {
@@ -366,12 +371,13 @@ textarea {
   color: var(--text-secondary);
 }
 
-.mobile-nav a:hover {
+.mobile-nav a:hover,
+.mobile-nav a.active {
   color: var(--text-primary);
-  background: color-mix(in srgb, var(--bg-elevated) 70%, transparent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
 }
 
-@media (min-width: 1160px) {
+@media (min-width: 1220px) {
   .navbar-links {
     display: flex;
   }
@@ -840,10 +846,133 @@ textarea {
   flex-shrink: 0;
 }
 
+.projects-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--bg-elevated) 70%, transparent);
+  margin-inline: auto;
+}
+
+.view-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.view-toggle-btn.active {
+  color: #042f2e;
+  background: linear-gradient(135deg, #5eead4 0%, #67e8f9 100%);
+}
+
+@media (min-width: 900px) {
+  .view-toggle {
+    margin-inline: 0;
+  }
+}
+
 .projects-carousel {
   display: grid;
   gap: 1.5rem;
   margin-top: 2rem;
+}
+
+.projects-carousel:focus-visible {
+  outline: none;
+  border-radius: 1.75rem;
+  box-shadow: var(--focus-ring);
+}
+
+.projects-grid {
+  display: grid;
+  gap: 1.35rem;
+  margin-top: 2rem;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+}
+
+.project-grid-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+}
+
+.project-grid-visual {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--project-accent, var(--accent)) 18%, var(--bg-elevated));
+}
+
+.project-grid-visual:hover .project-image,
+.project-grid-visual:focus-visible .project-image {
+  transform: scale(1.03);
+}
+
+.project-visual-icon-sm {
+  right: 0.85rem;
+  bottom: 0.85rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+}
+
+.project-grid-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.35rem;
+}
+
+.project-grid-body h3 {
+  margin: 0.75rem 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.project-grid-body > p:not(.project-note) {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.education-list {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.education-card {
+  padding: 1.55rem 1.75rem;
+  border-radius: 1.5rem;
+}
+
+.education-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.3;
 }
 
 .project-showcase {

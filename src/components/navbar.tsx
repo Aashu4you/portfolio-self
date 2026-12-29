@@ -12,6 +12,7 @@ import { cn } from "@/lib/utils";
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState("");
   const headerRef = useRef<HTMLElement>(null);
   const { resolvedTheme, setTheme } = useTheme();
 
@@ -20,6 +21,38 @@ export function Navbar() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const sections = navLinks
+      .map((link) => document.querySelector<HTMLElement>(link.href))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if (!sections.length) return;
+
+    const visibleRatios = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          visibleRatios.set(`#${entry.target.id}`, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+
+        let bestId = "";
+        let bestRatio = 0;
+        visibleRatios.forEach((ratio, id) => {
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestId = id;
+          }
+        });
+
+        if (bestRatio > 0) setActiveHref(bestId);
+      },
+      { rootMargin: "-20% 0px -45% 0px", threshold: [0, 0.15, 0.35, 0.6] },
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -33,7 +66,7 @@ export function Navbar() {
       }
     };
     const onResize = () => {
-      if (window.innerWidth >= 1160) setOpen(false);
+      if (window.innerWidth >= 1220) setOpen(false);
     };
     window.addEventListener("keydown", onKey);
     window.addEventListener("pointerdown", onPointerDown);
@@ -71,7 +104,12 @@ export function Navbar() {
 
       <nav className="navbar-links" aria-label="Primary">
         {navLinks.map((link) => (
-          <a key={link.href} href={link.href} className="nav-link">
+          <a
+            key={link.href}
+            href={link.href}
+            className={cn("nav-link", activeHref === link.href && "active")}
+            aria-current={activeHref === link.href ? "true" : undefined}
+          >
             {link.label}
           </a>
         ))}
@@ -118,7 +156,13 @@ export function Navbar() {
             exit={{ opacity: 0, y: -10 }}
           >
             {navLinks.map((link) => (
-              <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
+              <a
+                key={link.href}
+                href={link.href}
+                className={activeHref === link.href ? "active" : undefined}
+                aria-current={activeHref === link.href ? "true" : undefined}
+                onClick={() => setOpen(false)}
+              >
                 {link.label}
               </a>
             ))}

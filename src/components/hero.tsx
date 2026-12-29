@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { portfolioData } from "@/data/portfolio";
 import { ParticleCanvas } from "@/components/particle-canvas";
-import { GitHubIcon, LinkedInIcon } from "@/components/icons";
+import { GitHubIcon, LeetCodeIcon, LinkedInIcon } from "@/components/icons";
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
@@ -81,6 +81,9 @@ export function Hero() {
             </a>
             <a href={portfolioData.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <LinkedInIcon className="h-5 w-5" />
+            </a>
+            <a href={portfolioData.socialLinks.leetcode} target="_blank" rel="noopener noreferrer" aria-label="LeetCode">
+              <LeetCodeIcon className="h-5 w-5" />
             </a>
             <a href={`mailto:${portfolioData.email}`} aria-label="Email">
               <Mail className="h-5 w-5" />

@@ -1,6 +1,6 @@
 import { Mail } from "lucide-react";
 import { portfolioData } from "@/data/portfolio";
-import { GitHubIcon, LinkedInIcon } from "@/components/icons";
+import { GitHubIcon, LeetCodeIcon, LinkedInIcon } from "@/components/icons";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -21,6 +21,9 @@ export function Footer() {
             <a href={portfolioData.socialLinks.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <LinkedInIcon className="h-5 w-5" />
             </a>
+            <a href={portfolioData.socialLinks.leetcode} target="_blank" rel="noopener noreferrer" aria-label="LeetCode">
+              <LeetCodeIcon className="h-5 w-5" />
+            </a>
             <a href={`mailto:${portfolioData.email}`} aria-label="Email">
               <Mail className="h-5 w-5" />
             </a>
@@ -35,6 +38,9 @@ export function Footer() {
             </li>
             <li>
               <a href="#experience">Experience</a>
+            </li>
+            <li>
+              <a href="#education">Education</a>
             </li>
             <li>
               <a href="#skills">Skills</a>
@@ -73,6 +79,11 @@ export function Footer() {
             <li>
               <a href={portfolioData.socialLinks.linkedin} target="_blank" rel="noopener noreferrer">
                 LinkedIn
+              </a>
+            </li>
+            <li>
+              <a href={portfolioData.socialLinks.leetcode} target="_blank" rel="noopener noreferrer">
+                LeetCode
               </a>
             </li>
           </ul>

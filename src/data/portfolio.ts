@@ -14,6 +14,7 @@ export const portfolioData = {
   socialLinks: {
     github: "https://github.com/Aashu4you",
     linkedin: "https://www.linkedin.com/in/aashutosh-sharma-207bab2b5/",
+    leetcode: "https://leetcode.com/u/Aashu_0/",
   },
   resumeHref: "/resume.pdf",
   heroImage: "/aashu.webp",
@@ -24,35 +25,67 @@ export const portfolioData = {
     "UI Engineer",
     "Open Source Contributor",
   ],
-  siteUrl: "https://portfolio-self.vercel.app",
+  siteUrl: "https://portfolio-self-weld.vercel.app",
 };
 
 export const stats = [
   { value: 8, suffix: "", label: "Featured Projects", icon: "code" },
-  { value: 12, suffix: "+", label: "Technologies Used", icon: "layers" },
+  { value: 30, suffix: "+", label: "Technologies Used", icon: "layers" },
   { value: 2, suffix: "+", label: "Years Building", icon: "calendar" },
   { value: 24, suffix: "h", label: "Typical Reply Time", icon: "smile" },
 ];
 
 export const aboutDetails = [
   "Indore, Madhya Pradesh, India",
-  "B.Tech — Computer Science",
+  "B.Tech — Computer Science, VIT Bhopal",
   "Open Source Contributor",
   "Available for freelance & full-time",
 ];
 
-export type SkillTab = "frontend" | "backend" | "tools";
+export type EducationItem = {
+  institution: string;
+  degree: string;
+  period: string;
+  score?: string;
+  highlights?: string[];
+};
+
+export const education: EducationItem[] = [
+  {
+    institution: "VIT Bhopal University",
+    degree: "B.Tech in Computer Science and Engineering",
+    period: "2023–2027",
+    highlights: ["Focus on full-stack web development, backend systems, and applied AI."],
+  },
+  {
+    institution: "Kendriya Vidyalaya Sehore",
+    degree: "Class XII — CBSE",
+    period: "2021–2022",
+    score: "91.4%",
+  },
+  {
+    institution: "Kendriya Vidyalaya Sehore",
+    degree: "Class X — CBSE",
+    period: "2019–2020",
+    score: "92.4%",
+    highlights: ["Ranked 3rd in the whole district."],
+  },
+];
+
+export type SkillTab = "frontend" | "backend" | "aiml" | "tools";
 
 export const skillTabs: { id: SkillTab; label: string }[] = [
   { id: "frontend", label: "Frontend" },
-  { id: "backend", label: "Backend" },
-  { id: "tools", label: "Tools & Others" },
+  { id: "backend", label: "Backend & Data" },
+  { id: "aiml", label: "AI / ML" },
+  { id: "tools", label: "Tools & Cloud" },
 ];
 
 export const skillCategoryCopy: Record<SkillTab, string> = {
   frontend: "Building responsive interfaces, component systems, and polished user experiences.",
-  backend: "Designing APIs, data models, and server-side logic that stays maintainable.",
-  tools: "Version control, deployment, design handoff, and day-to-day dev workflow.",
+  backend: "Designing REST APIs, relational/NoSQL data models, and maintainable server logic.",
+  aiml: "Building practical LLM workflows, semantic search, RAG pipelines, and model integrations.",
+  tools: "Version control, containerization, deployment, and day-to-day engineering workflow.",
 };
 
 export const skills: Record<SkillTab, { name: string; color: string }[]> = {
@@ -70,9 +103,23 @@ export const skills: Record<SkillTab, { name: string; color: string }[]> = {
     { name: "Python", color: "#3776ab" },
     { name: "Express.js", color: "#ff6b35" },
     { name: "FastAPI", color: "#009688" },
-    { name: "MongoDB", color: "#47a248" },
+    { name: "REST APIs", color: "#0ea5e9" },
+    { name: "SQLAlchemy", color: "#d71f00" },
+    { name: "Alembic", color: "#64748b" },
     { name: "PostgreSQL", color: "#336791" },
+    { name: "MySQL", color: "#00758f" },
+    { name: "MongoDB", color: "#47a248" },
     { name: "Redis", color: "#dc382d" },
+  ],
+  aiml: [
+    { name: "RAG", color: "#0d9488" },
+    { name: "pgvector", color: "#336791" },
+    { name: "Vector Search", color: "#38bdf8" },
+    { name: "Sentence Transformers", color: "#6366f1" },
+    { name: "Groq API", color: "#f97316" },
+    { name: "Hugging Face", color: "#eab308" },
+    { name: "LLM API Integration", color: "#14b8a6" },
+    { name: "Prompt Engineering", color: "#a855f7" },
   ],
   tools: [
     { name: "Git / GitHub", color: "#f05032" },
@@ -485,6 +532,7 @@ export const services = [
 export const navLinks = [
   { href: "#about", label: "About" },
   { href: "#experience", label: "Experience" },
+  { href: "#education", label: "Education" },
   { href: "#skills", label: "Skills" },
   { href: "#projects", label: "Projects" },
   { href: "#research", label: "Research" },

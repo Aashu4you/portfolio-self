@@ -76,9 +76,37 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: portfolioData.name,
+    jobTitle: portfolioData.title,
+    url: siteUrl,
+    email: `mailto:${portfolioData.email}`,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Indore",
+      addressRegion: "Madhya Pradesh",
+      addressCountry: "IN",
+    },
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "VIT Bhopal University",
+    },
+    sameAs: [
+      portfolioData.socialLinks.github,
+      portfolioData.socialLinks.linkedin,
+      portfolioData.socialLinks.leetcode,
+    ],
+  };
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${syne.variable} ${dmSans.variable} ${jetBrainsMono.variable} antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

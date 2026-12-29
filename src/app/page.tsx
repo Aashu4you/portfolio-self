@@ -2,9 +2,11 @@ import { Mail, MapPin } from "lucide-react";
 import { About } from "@/components/about";
 import { Certifications } from "@/components/certifications";
 import { ContactForm } from "@/components/contact-form";
+import { Education } from "@/components/education";
 import { Experience } from "@/components/experience";
 import { Footer } from "@/components/footer";
 import { Hero } from "@/components/hero";
+import { LeetCodeIcon } from "@/components/icons";
 import { Navbar } from "@/components/navbar";
 import { Preloader } from "@/components/preloader";
 import { Projects } from "@/components/projects";
@@ -22,6 +24,7 @@ export default function HomePage() {
       <Hero />
       <About />
       <Experience />
+      <Education />
       <Skills />
       <Projects />
       <Research />
@@ -54,6 +57,20 @@ export default function HomePage() {
                   <div className="ci-text">
                     <span>Email</span>
                     <strong>{portfolioData.email}</strong>
+                  </div>
+                </a>
+                <a
+                  href={portfolioData.socialLinks.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-item"
+                >
+                  <div className="ci-icon">
+                    <LeetCodeIcon className="h-4 w-4" />
+                  </div>
+                  <div className="ci-text">
+                    <span>LeetCode</span>
+                    <strong>leetcode.com/u/Aashu_0</strong>
                   </div>
                 </a>
                 <div className="contact-item">
